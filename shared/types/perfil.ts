@@ -10,7 +10,7 @@ import type { Rol } from "./usuario";
 export interface Perfil {
   id: string;
   documento: string;            // cedula: con esto inicia sesion (no editable)
-  nombre: string;               // editable
+  nombre: string;               // lo cambia solo el administrador (no editable)
   email: string;                // lo define la empresa (no editable)
   celular: string | null;       // editable; null si todavia no lo ha puesto
   extension: string | null;     // editable; null si no tiene
@@ -26,7 +26,7 @@ export interface Perfil {
 // 2. Lo que el usuario PUEDE CAMBIAR (lo que enviara PUT /api/perfil)
 export interface DatosEditablesPerfil {
     celular: string | null;
-    extencion: string | null; 
+    extension: string | null;
 }
 
 // 3. Lo que envia el formulario de contrasena (PUT /api/perfil/contrasena)
@@ -45,4 +45,3 @@ export const REGLAS_PERFIL = {
   extensionMax: 6,
   contrasenaMin: 10,       // la misma regla que usamos para el administrador
 } as const;
-
