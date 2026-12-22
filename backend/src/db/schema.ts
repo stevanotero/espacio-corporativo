@@ -61,6 +61,8 @@ export const usuarios = pgTable(
     area_id: uuid("area_id").references(() => areas.id),
     punto_id: uuid("punto_id").references(() => puntosVenta.id),
     cargo: varchar("cargo", { length: 120 }),
+    celular: varchar("celular", { length: 10}),
+    extension: varchar("extension",{length: 6}),
     activo: boolean("activo").notNull().default(true),
     // Bloqueo temporal por intentos fallidos de inicio de sesión
     intentos_fallidos: integer("intentos_fallidos").notNull().default(0),
